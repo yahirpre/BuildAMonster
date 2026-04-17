@@ -6,6 +6,12 @@ class Monster extends Phaser.Scene {
         //Create constants for the monster location
         this.bodyX = 300;
         this.bodyY = 350;
+
+        //keys
+        this.SKey = null;
+        this.FKey = null;
+        this.AKey = null;
+        this.DKey = null;
         
     }
 
@@ -25,6 +31,12 @@ class Monster extends Phaser.Scene {
     create() {
         let my = this.my;   // create an alias to this.my for readability
 
+        //create keys
+        this.SKey = this.input.keyboard.addKey('S');
+        this.FKey = this.input.keyboard.addKey('F');;
+        this.AKey = this.input.keyboard.addKey('A');;
+        this.DKey = this.input.keyboard.addKey('D');;
+
         // Create the main body sprite
         //
         // this.add.sprite(x,y, "{atlas key name}", "{name of sprite within atlas}")
@@ -39,12 +51,20 @@ class Monster extends Phaser.Scene {
     update() {
         let my = this.my;    // create an alias to this.my for readability
 
-       //key event handler
-       this.input.keyboard.on('keydown', (event) => {
-        if (event.keyCode === Phaser.Input.Keyboard.KeyCodes.SPACE) {
-            console.log("Space pressed");
+        //polling
+        if(this.AKey.isDown){
+            //move all sprites left
+            for(let sprite in this.my.sprite){
+                this.my.sprite[sprite].x--;
             }
-        });
+        }
+        if(this.DKey.isDown){
+            //move all sprites right
+            for(let sprite in this.my.sprite){
+                this.my.sprite[sprite].x++;
+            }
+        }
+
 
 
     }
