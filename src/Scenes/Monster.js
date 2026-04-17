@@ -39,7 +39,14 @@ class Monster extends Phaser.Scene {
     update() {
         let my = this.my;    // create an alias to this.my for readability
 
-       
+       //key event handler
+       this.input.keyboard.on('keydown', (event) => {
+        if (event.keyCode === Phaser.Input.Keyboard.KeyCodes.SPACE) {
+            console.log("Space pressed");
+            }
+        });
+
+
     }
 
 }
